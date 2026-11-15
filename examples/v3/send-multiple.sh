@@ -13,7 +13,7 @@ set -eu
 
 # docs:start
 response=$(curl -sS --max-time 30 \
-  -X POST 'https://api.sms-webservice.com/api/V3/SendMultiple' \
+  -X POST 'https://www.payam-resan.com/api/V3/SendMultiple' \
   -H 'Content-Type: application/json; charset=utf-8' \
   -d @- <<JSON
 {

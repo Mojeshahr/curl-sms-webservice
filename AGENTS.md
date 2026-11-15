@@ -1,7 +1,7 @@
 # Working with this repository
 
 You are looking at runnable shell scripts for the **Payam Resan** SMS web
-service (`api.sms-webservice.com`, API V3), an Iranian SMS provider. Someone is
+service (`www.payam-resan.com`, API V3), an Iranian SMS provider. Someone is
 probably asking you to send SMS from a shell script, a cron job, a CI hook, or a
 monitoring alert — or to find out why sending is failing somewhere else.
 

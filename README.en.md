@@ -80,6 +80,8 @@ repository does all of this with `Invoke-RestMethod` and no external tool.
 | [token-list.sh](examples/v3/token-list.sh) | `TokenList` | The account's templates |
 | [send-token-single.sh](examples/v3/send-token-single.sh) | `SendTokenSingle` | Send a template to one number |
 | [send-token-single-get.sh](examples/v3/send-token-single-get.sh) | `SendTokenSingle` | The same, over `GET` |
+| [send-token-single-concat-param.sh](examples/v3/send-token-single-concat-param.sh) | `SendTokenSingleConcatParam` | Template values in one semicolon-separated `p` string |
+| [send-token-single-concat-param-get.sh](examples/v3/send-token-single-concat-param-get.sh) | `SendTokenSingleConcatParam` | The same, over `GET` |
 | [send-token-multi.sh](examples/v3/send-token-multi.sh) | `SendTokenMulti` | One template, many recipients |
 | [status-by-id.sh](examples/v3/status-by-id.sh) | `StatusById` | Status by the service's id |
 | [status-by-user-trace-id.sh](examples/v3/status-by-user-trace-id.sh) | `StatusByUserTraceId` | Status by your own id |

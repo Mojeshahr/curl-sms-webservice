@@ -14,7 +14,7 @@ set -eu
 
 # docs:start
 response=$(curl -sS --max-time 30 --get \
-  'https://api.sms-webservice.com/api/V3/SendTokenSingle' \
+  'https://www.payam-resan.com/api/V3/SendTokenSingle' \
   --data-urlencode "ApiKey=$PAYAM_RESAN_API_KEY" \
   --data-urlencode 'TemplateKey=verifycode' \
   --data-urlencode 'Destination=9121112222' \

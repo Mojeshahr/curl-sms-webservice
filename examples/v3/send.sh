@@ -15,7 +15,7 @@ set -eu
 # --data-urlencode encodes exactly once. Encoding the text yourself beforehand
 # makes the message arrive full of %D8 sequences.
 response=$(curl -sS --max-time 30 --get \
-  'https://api.sms-webservice.com/api/V3/Send' \
+  'https://www.payam-resan.com/api/V3/Send' \
   --data-urlencode "ApiKey=$PAYAM_RESAN_API_KEY" \
   --data-urlencode "Sender=$PAYAM_RESAN_SENDER" \
   --data-urlencode 'Text=کد تأیید شما ۱۲۳۴۵۶ است' \

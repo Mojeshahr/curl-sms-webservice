@@ -79,6 +79,8 @@ brew install jq           # مک
 | [token-list.sh](examples/v3/token-list.sh) | `TokenList` | فهرست قالب‌ها |
 | [send-token-single.sh](examples/v3/send-token-single.sh) | `SendTokenSingle` | ارسال قالب به یک شماره |
 | [send-token-single-get.sh](examples/v3/send-token-single-get.sh) | `SendTokenSingle` | همان، با `GET` |
+| [send-token-single-concat-param.sh](examples/v3/send-token-single-concat-param.sh) | `SendTokenSingleConcatParam` | مقادیر قالب در رشته `p` با جداکننده نقطه‌ویرگول |
+| [send-token-single-concat-param-get.sh](examples/v3/send-token-single-concat-param-get.sh) | `SendTokenSingleConcatParam` | همان، با `GET` |
 | [send-token-multi.sh](examples/v3/send-token-multi.sh) | `SendTokenMulti` | یک قالب، چند گیرنده |
 | [status-by-id.sh](examples/v3/status-by-id.sh) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.sh](examples/v3/status-by-user-trace-id.sh) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |
