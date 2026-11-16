@@ -105,9 +105,10 @@ that is the data actually being sent to the service.
 
 ## Things that will save you time
 
-**Do not read the HTTP status code.** The service answers `200` to everything,
-including a wrong key, so even `curl -f` does not help here. Decide on the
-`Success` field, as every example does.
+**Inspect the HTTP status and the `Success` field.** Normal V3 operations return
+`200`; the GET and POST `SendTokenSingleConcatParam` operations also document
+`429` and `default` responses, which may lack the normal envelope. HTTP success
+alone does not establish API success; inspect `Success` when an envelope is present.
 
 **Do not swap `--data-urlencode` for `-d`.** In `send.sh` that switch encodes
 the text exactly once. Encode it yourself as well and the message arrives full

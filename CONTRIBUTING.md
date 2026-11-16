@@ -50,10 +50,12 @@ Note that the `curl` tab already on every method page is generated from the
 spec by the docs repository. It is not taken from here, and the two are allowed
 to differ: that one is a bare request, these are runnable scripts.
 
-## Rule five: check Success, never the status code
+## Rule five: inspect the HTTP status and Success
 
-The service answers `200` to everything, including a wrong key and an empty
-account. `curl -f` is no help at all here:
+Normal V3 operations return `200`; the GET and POST `SendTokenSingleConcatParam`
+operations also document `429` and `default` responses. A non-2xx response may not
+have the normal envelope. `curl -f` alone does not establish API success;
+inspect `Success` when an envelope is present:
 
 ```sh
 if [ "$(printf '%s' "$response" | jq -r '.Success')" != "true" ]; then

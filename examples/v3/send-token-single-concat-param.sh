@@ -35,7 +35,8 @@ if [ "$(printf '%s' "$response" | jq -r '.Success')" != "true" ]; then
   exit 1
 fi
 
-# This method takes no UserTraceId, so it comes back null. If you need a
-# tracking id, SendTokenMulti works even for a single recipient.
+# This method accepts no UserTraceId input; the nullable response field is
+# supplied by the service. If you need a tracking id, SendTokenMulti works
+# even for a single recipient.
 printf '%s' "$response" | jq -r '.Result[] | "id \(.Id) from line \(.Sender)", "final text: \(.FinalText)"'
 # docs:end

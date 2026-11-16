@@ -40,10 +40,12 @@ curl -d "ApiKey=123456-XXXX..." ...
 Read it from the environment. If you are writing a cron entry or a CI step for
 the user, put the key in the scheduler's secret store, not in the command.
 
-## Rule 2: `Success`, never the HTTP status
+## Rule 2: inspect the HTTP status and `Success`
 
-The service answers `200` to everything, including a wrong key, an empty account
-and a malformed body. `curl -f` and `-w '%{http_code}'` prove nothing here.
+Normal V3 operations return `200`; the GET and POST `SendTokenSingleConcatParam`
+operations also document `429` and `default` responses. A non-2xx response may not
+have the normal envelope. `curl -f` and `-w '%{http_code}'` alone do not establish
+API success; inspect `Success` when an envelope is present.
 
 ```sh
 if [ "$(printf '%s' "$response" | jq -r '.Success')" != "true" ]; then
@@ -100,6 +102,7 @@ the `Referer` header.
 |---|---|---|
 | one text to many people | `SendBulk` | `send-bulk.sh` |
 | a different text per person | `SendMultiple` | `send-multiple.sh` |
+| a template with semicolon parameters | `SendTokenSingleConcatParam` | `send-token-single-concat-param.sh` |
 | a one-time password or code | `SendTokenSingle` | `send-token-single.sh` |
 | a template to many people | `SendTokenMulti` | `send-token-multi.sh` |
 | delivery status | `StatusByUserTraceId` | `status-by-user-trace-id.sh` |
@@ -152,7 +155,8 @@ for humans and can change.
 
 ## Rule 12: `GetInbox` consumes what it returns
 
-The service hands over each incoming message **once**. A script that fetches the
+Each `GetInbox` call retrieves the entire current inbox and permanently removes
+the returned messages. A later call cannot retrieve them again. A script that fetches the
 inbox and then fails before storing the result has destroyed those messages.
 Write them to a file or a database in the same run, before anything else can go
 wrong.
@@ -170,7 +174,8 @@ if you edit them.
 ## Testing without spending credit
 
 Replace `V3` with `V3SandBox` in the URL. No message is sent and no credit is
-spent. `TokenList` is not implemented there.
+spent. `TokenList` returns mock templates there; use production for the account's
+real templates.
 
 The sandbox is a simulator, not a mirror of the account: credit is always
 `1234567`, sender lines are invented, and **it accepts any key**. Success there
