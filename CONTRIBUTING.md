@@ -8,7 +8,7 @@ If you came here to integrate the service into your own project, read
 
 ## Rule one: English only, in every script
 
-Every comment, message and label in `examples/v3/` is English. Persian text
+Every comment, message and label in `examples/v3/` and `examples/v4/` is English. Persian text
 inside a shell script renders as mojibake in many terminals and over `ssh`, and
 it makes the file painful to edit. This is the one repository in the family
 whose code comments are not Persian, and that is deliberate.
@@ -87,17 +87,23 @@ example key is `123456-XXXXXXXXXXXXXXX`.
 | Path | What it holds |
 |---|---|
 | `examples/v3/` | one self-contained script per service operation |
+| `examples/v4/` | V4 sends, OTP, reports, phonebook and campaigns |
 | `.env.example` | the environment variables the examples read |
 
 ## Before every commit
 
 ```bash
-for f in examples/v3/*.sh; do dash -n "$f" || echo "FAILED $f"; done
+for f in examples/v3/*.sh examples/v4/*.sh; do dash -n "$f" || exit 1; done
 ```
 
 `dash -n` parses without running, which catches anything that only works in
 bash. Then run them against the sandbox by swapping `V3` for `V3SandBox`, so no
 message goes out.
+
+For V4, use `https://www.payam-resan.com/uapi/v4/sandbox` as the base URL.
+`SendMultiple` is not available there; check its request locally. Preserve the
+V3 curl and jq patterns when adding V4 examples. Use camelCase JSON fields and
+keep string ids as strings. The GET template parameters are `P1` to `P10` or `P`.
 
 ## Git
 

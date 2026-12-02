@@ -9,7 +9,7 @@
 Talk to the <a href="https://payam-resan.com"><b>Payam Resan SMS panel</b></a> with curl<br>
 One runnable script per API method
 
-[![API](https://img.shields.io/badge/API-V3-0a7cbd)](https://payam-resan.com)
+[![API](https://img.shields.io/badge/API-V3%20%26%20V4-0a7cbd)](https://payam-resan.com)
 [![curl](https://img.shields.io/badge/curl-7.18%2B-073551)](https://curl.se)
 [![jq](https://img.shields.io/badge/jq-1.6%2B-3b7dd8)](https://jqlang.github.io/jq/)
 [![License](https://img.shields.io/badge/license-MIT-6e7781)](LICENSE)
@@ -33,6 +33,7 @@ export PAYAM_RESAN_API_KEY='123456-XXXXXXXXXXXXXXX'
 export PAYAM_RESAN_SENDER='30004040'
 
 ./examples/v3/account-info.sh
+./examples/v4/get-account-info.sh
 ```
 
 Start with `account-info.sh`. It sends nothing, spends no credit, and if it
@@ -87,6 +88,51 @@ repository does all of this with `Invoke-RestMethod` and no external tool.
 | [status-by-user-trace-id.sh](examples/v3/status-by-user-trace-id.sh) | `StatusByUserTraceId` | Status by your own id |
 | [get-inbox.sh](examples/v3/get-inbox.sh) | `GetInbox` | Messages people sent to your lines |
 
+## V4 examples
+
+V4 uses `https://www.payam-resan.com/uapi/v4`, camelCase JSON fields, and string
+message and tracking ids. Keep those ids as strings. Costs and credit are in IRR.
+The scripts use the same curl, inline JSON and jq patterns as V3.
+
+| Example | Method | What it does |
+|---|---|---|
+| [get-account-info.sh](examples/v4/get-account-info.sh) | `GetAccountInfo` | Credit and permitted sender lines |
+| [get-token.sh](examples/v4/get-token.sh) | `GetToken` | Templates and approval state; does not create a login token |
+| [send.sh](examples/v4/send.sh) | `Send` | Text send over POST |
+| [send-bulk.sh](examples/v4/send-bulk.sh) | `SendBulk` | One text to several recipients |
+| [send-multiple.sh](examples/v4/send-multiple.sh) | `SendMultiple` | A separate text per recipient; production only |
+| [send-token-single.sh](examples/v4/send-token-single.sh) | `SendTokenSingle` | Template send over POST |
+| [send-token-single-get.sh](examples/v4/send-token-single-get.sh) | `SendTokenSingle` | GET with uppercase `P1` to `P10` |
+| [send-token-single-concat-param.sh](examples/v4/send-token-single-concat-param.sh) | `SendTokenSingleConcatParam` | Semicolon-separated `p` in JSON |
+| [send-token-single-concat-param-get.sh](examples/v4/send-token-single-concat-param-get.sh) | `SendTokenSingleConcatParam` | Uppercase `P` in the GET query |
+| [send-token-multi.sh](examples/v4/send-token-multi.sh) | `SendTokenMulti` | Template send with tracking ids |
+| [send-otp.sh](examples/v4/send-otp.sh) | `SendOtp` | 4 to 8 digit SMS code without a custom template |
+| [send-voice-otp.sh](examples/v4/send-voice-otp.sh) | `SendVoiceOtp` | Read a code in a voice call |
+| [status-by-id.sh](examples/v4/status-by-id.sh) | `StatusById` | Delivery status by string message ids |
+| [status-by-user-trace-id.sh](examples/v4/status-by-user-trace-id.sh) | `StatusByUserTraceId` | Delivery status by your string tracking ids |
+| [get-inbox.sh](examples/v4/get-inbox.sh) | `GetInbox` | Save unread messages before processing; sender field is `from` |
+| [phonebook-groups.sh](examples/v4/phonebook-groups.sh) | `phonebook/groups` | List groups |
+| [phonebook-group.sh](examples/v4/phonebook-group.sh) | `phonebook/group` | Create a group |
+| [phonebook-group-with-contacts.sh](examples/v4/phonebook-group-with-contacts.sh) | `phonebook/group-with-contacts` | Create a group with contacts |
+| [phonebook-contacts.sh](examples/v4/phonebook-contacts.sh) | `phonebook/contacts` | Add or update contacts; inspect row errors |
+| [phonebook-contacts-remove.sh](examples/v4/phonebook-contacts-remove.sh) | `phonebook/contacts/remove` | Remove contacts from a group |
+| [campaign-draft.sh](examples/v4/campaign-draft.sh) | `campaign/draft` | Draft and cost estimate; sends nothing |
+| [campaign-draft-finalize.sh](examples/v4/campaign-draft-finalize.sh) | `campaign/draft/finalize` | Finalize a reviewed draft and initiate sending |
+| [campaign-submit.sh](examples/v4/campaign-submit.sh) | `campaign/submit` | Create and finalize in one call |
+| [campaign-get.sh](examples/v4/campaign-get.sh) | `campaign/get` | Progress and net credit charged |
+| [campaign-search.sh](examples/v4/campaign-search.sh) | `campaign/search` | Paginated campaign search |
+| [campaign-recipients.sh](examples/v4/campaign-recipients.sh) | `campaign/recipients` | Paginated recipients after `recipientsSeeded` is true |
+
+Set `PAYAM_RESAN_TEMPLATE_KEY` to your approved template key when needed.
+Use the returned `PAYAM_RESAN_GROUP_ID` or `PAYAM_RESAN_CAMPAIGN_ID` for subsequent
+contact or campaign operations. Campaign times use Tehran local time,
+`YYYY-MM-DDTHH:mm:ss`, without `Z` or an offset; `sendTime: null` sends immediately.
+Review a draft's `canAfford`, `readyToSubmit` and `issues` before finalizing it.
+
+All V4 responses use `success`, `errorCode`, `error`, `moreInfo` and `result`.
+API error `20` is the OTP quota; HTTP `429` is the request rate limit.
+For template GET requests, use `P1` to `P10` or `P`; JSON uses lowercase names.
+
 ## Before sending anything real
 
 There is a sandbox server that answers exactly like production but sends no
@@ -94,6 +140,9 @@ message and spends no credit. Swap `V3` for `V3SandBox` in the URL. `TokenList`
 returns mock templates there; use production to list the account's real templates.
 The sandbox accepts any key and returns simulated credit and sender lines, so
 success there does not validate your production key.
+
+For V4, change the base URL to `https://www.payam-resan.com/uapi/v4/sandbox`.
+`SendMultiple` is unavailable in that environment; validate its requests locally.
 
 ## The scripts are written in English
 
@@ -147,6 +196,7 @@ If a key leaks, issue a new one from the panel. A deleted key never comes back.
 | Path | What it holds |
 |---|---|
 | `examples/v3/` | One self-contained script per service operation |
+| `examples/v4/` | V4 sends, OTP, reports, phonebook and campaigns |
 | `.env.example` | The environment variables the examples read |
 
 The `v3` in the path is deliberate. A new service version means a new
