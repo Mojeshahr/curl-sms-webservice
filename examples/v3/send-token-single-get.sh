@@ -14,6 +14,7 @@ set -eu
 
 # docs:start
 response=$(printf '%s' "$PAYAM_RESAN_API_KEY" | curl -sS --max-time 30 -w '\n%{http_code}' --get \
+  -H 'source-app: fsc-curl' \
   'https://www.payam-resan.com/api/V3/SendTokenSingle' \
   --data-urlencode 'ApiKey@-' \
   --data-urlencode 'TemplateKey=verifycode' \

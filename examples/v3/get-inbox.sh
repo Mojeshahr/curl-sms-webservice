@@ -22,6 +22,7 @@ set -C
 set +C
 
 http_status=$(curl -sS --max-time 30 -o "$inbox_file" -w '%{http_code}' \
+  -H 'source-app: fsc-curl' \
   -X POST 'https://www.payam-resan.com/api/V3/GetInbox' \
   -H 'Content-Type: application/json; charset=utf-8' \
   -d @- <<JSON

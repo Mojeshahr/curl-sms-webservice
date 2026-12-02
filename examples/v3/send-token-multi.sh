@@ -15,6 +15,7 @@ set -eu
 # docs:start
 # Example template: "مرسوله شما از {2} تحویل پست شد. بارکد مرسوله پستی: {1}"
 response=$(curl -sS --max-time 30 -w '\n%{http_code}' \
+  -H 'source-app: fsc-curl' \
   -X POST 'https://www.payam-resan.com/api/V3/SendTokenMulti' \
   -H 'Content-Type: application/json; charset=utf-8' \
   -d @- <<JSON
