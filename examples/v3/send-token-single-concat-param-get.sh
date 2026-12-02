@@ -16,17 +16,34 @@
 set -eu
 
 # docs:start
-response=$(curl -sS --max-time 30 --get \
+response=$(printf '%s' "$PAYAM_RESAN_API_KEY" | curl -sS --max-time 30 -w '\n%{http_code}' --get \
   'https://www.payam-resan.com/api/V3/SendTokenSingleConcatParam' \
-  --data-urlencode "ApiKey=$PAYAM_RESAN_API_KEY" \
+  --data-urlencode 'ApiKey@-' \
   --data-urlencode 'TemplateKey=postcode' \
   --data-urlencode 'Destination=9121112222' \
   --data-urlencode 'p=BARCODE-AAA;شیراز')
+
+http_status=${response##*'
+'}
+response=${response%'
+'*}
+
+case "$http_status" in
+  2??) ;;
+  *) printf 'HTTP error: %s\n' "$http_status" >&2 ;;
+esac
+
+if ! printf '%s' "$response" | jq -e 'type == "object" and (.Success | type == "boolean")' >/dev/null 2>&1; then
+  printf 'Invalid JSON response or API envelope.\n' >&2
+  exit 1
+fi
 
 if [ "$(printf '%s' "$response" | jq -r '.Success')" != "true" ]; then
   printf '%s' "$response" | jq -r '"failed. code \(.ErrorCode): \(.Error)"' >&2
   exit 1
 fi
+
+case "$http_status" in 2??) ;; *) exit 1 ;; esac
 
 printf '%s' "$response" | jq -r '.Result[] | "id \(.Id), final text: \(.FinalText)"'
 # docs:end

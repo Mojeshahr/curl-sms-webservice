@@ -14,17 +14,34 @@ set -eu
 # docs:start
 # --data-urlencode encodes exactly once. Encoding the text yourself beforehand
 # makes the message arrive full of %D8 sequences.
-response=$(curl -sS --max-time 30 --get \
+response=$(printf '%s' "$PAYAM_RESAN_API_KEY" | curl -sS --max-time 30 -w '\n%{http_code}' --get \
   'https://www.payam-resan.com/api/V3/Send' \
-  --data-urlencode "ApiKey=$PAYAM_RESAN_API_KEY" \
+  --data-urlencode 'ApiKey@-' \
   --data-urlencode "Sender=$PAYAM_RESAN_SENDER" \
   --data-urlencode 'Text=کد تأیید شما ۱۲۳۴۵۶ است' \
   --data-urlencode 'Recipients=9121112222,9121113333')
+
+http_status=${response##*'
+'}
+response=${response%'
+'*}
+
+case "$http_status" in
+  2??) ;;
+  *) printf 'HTTP error: %s\n' "$http_status" >&2 ;;
+esac
+
+if ! printf '%s' "$response" | jq -e 'type == "object" and (.Success | type == "boolean")' >/dev/null 2>&1; then
+  printf 'Invalid JSON response or API envelope.\n' >&2
+  exit 1
+fi
 
 if [ "$(printf '%s' "$response" | jq -r '.Success')" != "true" ]; then
   printf '%s' "$response" | jq -r '"failed. code \(.ErrorCode): \(.Error)"' >&2
   exit 1
 fi
+
+case "$http_status" in 2??) ;; *) exit 1 ;; esac
 
 printf '%s' "$response" | jq -r '.Result[] | "id \(.Id)"'
 # docs:end

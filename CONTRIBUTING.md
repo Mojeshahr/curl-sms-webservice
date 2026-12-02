@@ -52,8 +52,7 @@ to differ: that one is a bare request, these are runnable scripts.
 
 ## Rule five: inspect the HTTP status and Success
 
-Normal V3 operations return `200`; the GET and POST `SendTokenSingleConcatParam`
-operations also document `429` and `default` responses. A non-2xx response may not
+All V3 operations document `200`, `429` and `default` responses. A non-2xx response may not
 have the normal envelope. `curl -f` alone does not establish API success;
 inspect `Success` when an envelope is present:
 

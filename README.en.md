@@ -90,8 +90,10 @@ repository does all of this with `Invoke-RestMethod` and no external tool.
 ## Before sending anything real
 
 There is a sandbox server that answers exactly like production but sends no
-message and spends no credit. Swap `V3` for `V3SandBox` in the URL. The one
-exception is `TokenList`, which the sandbox does not implement.
+message and spends no credit. Swap `V3` for `V3SandBox` in the URL. `TokenList`
+returns mock templates there; use production to list the account's real templates.
+The sandbox accepts any key and returns simulated credit and sender lines, so
+success there does not validate your production key.
 
 ## The scripts are written in English
 
@@ -105,10 +107,14 @@ that is the data actually being sent to the service.
 
 ## Things that will save you time
 
-**Inspect the HTTP status and the `Success` field.** Normal V3 operations return
-`200`; the GET and POST `SendTokenSingleConcatParam` operations also document
-`429` and `default` responses, which may lack the normal envelope. HTTP success
+**Inspect the HTTP status and the `Success` field.** All V3 operations document
+`200`, `429` and `default` responses. HTTP errors may lack the normal envelope. HTTP success
 alone does not establish API success; inspect `Success` when an envelope is present.
+
+**Save incoming messages before processing them.** `GetInbox` permanently removes
+the messages it returns. Set `PAYAM_RESAN_INBOX_FILE` to a new file path for each
+run. The example saves the raw response there before parsing it and refuses to
+overwrite an existing file.
 
 **Do not swap `--data-urlencode` for `-d`.** In `send.sh` that switch encodes
 the text exactly once. Encode it yourself as well and the message arrives full
