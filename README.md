@@ -67,7 +67,10 @@ brew install jq           # مک
 [powershell-sms-webservice](https://github.com/Mojeshahr/powershell-sms-webservice)
 همین کارها را با `Invoke-RestMethod` و بدون هیچ ابزار بیرونی انجام می‌دهد.
 
-## متدها
+## متدهای نسخه ۳ (V3)
+
+جدول زیر متدهای پشتیبانی‌شده در V3 و نمونه‌های [examples/v3/](examples/v3/)
+را نشان می‌دهد. نشانی پایه این نسخه `https://www.payam-resan.com/api/V3` است.
 
 <div dir="rtl">
 
@@ -89,7 +92,7 @@ brew install jq           # مک
 
 </div>
 
-## نمونه‌های نسخه ۴
+## متدهای نسخه ۴ (V4)
 
 نشانی پایه نسخه ۴، `https://www.payam-resan.com/uapi/v4` است. نام فیلدهای JSON
 به‌صورت camelCase و شناسه پیام و پیگیری از نوع رشته‌اند؛ آن‌ها را به عدد تبدیل

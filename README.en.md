@@ -70,7 +70,10 @@ On Windows without `jq`, the
 [powershell-sms-webservice](https://github.com/Mojeshahr/powershell-sms-webservice)
 repository does all of this with `Invoke-RestMethod` and no external tool.
 
-## The methods
+## V3 supported methods
+
+The table below lists the supported V3 methods and their [examples/v3/](examples/v3/)
+scripts. The base URL is `https://www.payam-resan.com/api/V3`.
 
 | Example | Method | What it does |
 |---|---|---|
@@ -88,7 +91,7 @@ repository does all of this with `Invoke-RestMethod` and no external tool.
 | [status-by-user-trace-id.sh](examples/v3/status-by-user-trace-id.sh) | `StatusByUserTraceId` | Status by your own id |
 | [get-inbox.sh](examples/v3/get-inbox.sh) | `GetInbox` | Messages people sent to your lines |
 
-## V4 examples
+## V4 supported methods
 
 V4 uses `https://www.payam-resan.com/uapi/v4`, camelCase JSON fields, and string
 message and tracking ids. Keep those ids as strings. Costs and credit are in IRR.
